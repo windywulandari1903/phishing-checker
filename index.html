@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🔍 Phishing URL Checker</h2>
+
+        <form action="/predict" method="POST">
+            <input type="text" name="url" placeholder="Masukkan URL untuk dicek..." required>
+            <button type="submit">Cek URL</button>
+        </form>
+
+        {% if result %}
+            {% if result == "safe" %}
+                <p class="result-safe">✔ URL AMAN</p>
+            {% else %}
+                <p class="result-phishing">❌ URL PHISHING</p>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
+
